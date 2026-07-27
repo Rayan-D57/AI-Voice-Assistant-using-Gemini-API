@@ -156,6 +156,15 @@ This project involved deploying a complete AI-powered voice assistant, configuri
 The final application provides a more stable, reliable, and user-friendly experience while communicating with Google's Gemini AI.
 
   
+---
+
+## Author
+
+**Rayan Alshalawi**
+
+Computer Engineering Student  
+Taif University
+
 
 
 
