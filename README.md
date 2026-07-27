@@ -2,9 +2,9 @@
 
 ## Introduction
 
-This project is a web-based AI Voice Assistant developed using HTML, CSS, JavaScript, and PHP. The application allows users to interact with Google's Gemini AI by sending text messages or voice input through a simple chat interface.
+This project is a web-based AI Voice Assistant developed using HTML, CSS, JavaScript, and PHP. The application allows users to interact with Google's Gemini AI using either voice input or text messages through a simple and responsive chat interface.
 
-The purpose of this project was to deploy the application on a PHP server, identify the cause of the communication failure between the frontend and backend, fix the issues, and document the entire process.
+The purpose of this project was to deploy the application on a PHP server, identify and fix communication issues between the frontend and backend, improve error handling, and document the complete troubleshooting process.
 
 ---
 
@@ -19,6 +19,21 @@ The purpose of this project was to deploy the application on a PHP server, ident
 - cURL
 - JSON
 
+---
+
+# Application Preview
+
+## User Interface
+
+<img width="1917" height="962" alt="Screenshot 2026-07-27 175049" src="https://github.com/user-attachments/assets/f53b1a7c-c89f-46b2-8fc8-47e63dd67951" />
+
+---
+
+## Demo Video
+
+
+
+
 
 ---
 
@@ -26,95 +41,98 @@ The purpose of this project was to deploy the application on a PHP server, ident
 
 The following steps were completed to identify and solve the issues in the project:
 
-1. Uploaded all project files (HTML, CSS, JavaScript, and PHP) to a PHP-supported server.
+1. Uploaded all project files (HTML, CSS, JavaScript, and PHP) to a PHP-supported web server.
 
-2. Renamed the backend file from chat.php to gemini.php because the name chat can be treated as a reserved keyword in some environments. After renaming the file, all references in app.js were updated to match the new filename.
+2. Renamed the backend file from chat.php to gemini.php because the name chat may cause compatibility issues in some environments. All references in app.js were updated accordingly.
 
-3. Generated a new Gemini API key from Google AI Studio and stored it securely inside config.php.
+3. Generated a new Gemini API key using Google AI Studio and stored it securely inside config.php.
 
-4. Reviewed the backend code and cleaned the SSL configuration by removing duplicated and conflicting SSL verification settings.
+4. Reviewed the backend code and removed duplicated and conflicting SSL verification settings.
 
 5. Modified gemini.php so that all responses, including errors, are returned as valid JSON instead of HTML.
 
-6. Updated the Gemini model from gemini-2.0-flash to gemini-3.6-flash because the previous model is no longer supported.
+6. Updated the Gemini model to the currently supported version used by the application.
 
-7. Updated app.js to read the detailed error message returned from the backend instead of displaying only a generic connection error.
+7. Increased the cURL request timeout from 25 seconds to 60 seconds to prevent timeout errors while waiting for responses from the Gemini API.
 
-8. Tested the application after every modification to ensure that communication between the frontend, backend, and Gemini API was working correctly.
+8. Updated app.js to display the detailed error message returned by the backend instead of showing only a generic connection error.
+
+9. Performed multiple tests after each modification to verify successful communication between the frontend, backend, and Gemini API.
 
 ---
 
 # Detected Issues
 
-During testing, several issues were identified:
+## Issue 1: Backend File Naming
 
-### Issue 1: Backend File Naming
+The backend file was originally named chat.php, which may cause compatibility issues in some server environments.
 
-The backend file was named chat.php, which may cause compatibility issues because chat can be treated as a reserved keyword in some environments.
+### Solution
 
-Solution
-
-The file was renamed to gemini.php, and all frontend references were updated accordingly.
+The file was renamed to gemini.php, and all frontend references were updated.
 
 ---
 
-### Issue 2: SSL Configuration
+## Issue 2: SSL Configuration
 
-The SSL configuration contained duplicate and conflicting settings where SSL verification was enabled and then immediately disabled.
+The SSL configuration contained duplicate and conflicting verification settings.
 
-Solution
+### Solution
 
-The duplicated configuration was removed and the SSL settings were cleaned up.
-
----
-
-### Issue 3: Incorrect Error Handling
-
-When the Gemini API returned an error, gemini.php printed the error using HTML (`print_r()`), while the frontend expected JSON.
-
-This caused JavaScript to fail while parsing the response and always display:
-حدث خطأ أثناء الاتصال بالخادم
-
-instead of the actual reason.
-
-Solution
-
-The backend was modified to always return JSON responses, allowing the frontend to correctly read and display the real error message.
+The duplicated SSL configuration was removed, leaving a clean and consistent SSL setup.
 
 ---
 
-### Issue 4: Unsupported Gemini Model
+## Issue 3: Incorrect Error Handling
 
-The project was using the outdated model:
-gemini-2.0-flash
+When the Gemini API returned an error, gemini.php printed HTML output while the frontend expected JSON.
 
-which is no longer supported.
+As a result, JavaScript failed to parse the response and displayed only a generic connection error.
 
-Solution
+### Solution
 
-The model was updated to:
-gemini-3.6-flash
-
-to ensure compatibility with the latest Gemini API.
+The backend was modified to always return valid JSON responses, allowing the frontend to display the actual API error.
 
 ---
 
-### Issue 5: Generic Error Messages
+## Issue 4: Request Timeout
+
+The cURL timeout was configured to 25 seconds, causing requests to fail whenever the Gemini API response took longer than expected.
+
+### Solution
+
+The timeout value was increased to 60 seconds, allowing enough time for the API to return a response successfully.
+
+---
+
+## Issue 5: Gemini Model Compatibility
+
+The application required updating the Gemini model configuration to ensure compatibility with the latest supported API model.
+
+### Solution
+
+The model configuration was updated to the supported Gemini model used by the application.
+
+---
+
+## Issue 6: Generic Error Messages
 
 The frontend displayed the same error message regardless of the actual problem, making debugging difficult.
 
-Solution
+### Solution
 
-The JavaScript code was modified to read and display the detailed error message returned by gemini.php, allowing the user to see the real cause of the failure.
+The JavaScript code was modified to read and display the detailed error message returned by gemini.php, allowing users to identify the real cause of failures.
+
 ---
 
 # Features
 
 - AI Voice Assistant
+- Voice Recognition
 - Text Chat
-- Google Gemini Integration
+- Google Gemini API Integration
 - Secure PHP Backend
-- JSON Communication
+- JSON-Based Communication
 - Improved Error Handling
 - Responsive User Interface
 
@@ -133,11 +151,11 @@ The JavaScript code was modified to read and display the detailed error message 
 
 # Conclusion
 
-This project involved deploying a complete web application, configuring the Gemini API, troubleshooting backend communication issues, improving error handling, updating the API model, and enhancing the frontend to display meaningful error messages. These improvements made the application more reliable, easier to debug, and fully functional when communicating with Google's Gemini AI.
+This project involved deploying a complete AI-powered voice assistant, configuring the Gemini API, troubleshooting backend communication issues, improving SSL configuration, enhancing JSON error handling, updating the Gemini model configuration, increasing the request timeout for better reliability, and improving frontend debugging.
 
+The final application provides a more stable, reliable, and user-friendly experience while communicating with Google's Gemini AI.
 
-
-
+  
 
 
 
