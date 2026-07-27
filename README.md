@@ -32,7 +32,7 @@ The purpose of this project was to deploy the application on a PHP server, ident
 ## Demo Video
 
 
-
+https://github.com/user-attachments/assets/cd34ad62-92fd-4e24-97bc-4b67d106c3fd
 
 
 ---
